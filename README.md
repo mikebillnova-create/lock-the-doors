@@ -23,6 +23,7 @@ project_totals  ok        OPEN           OPEN    -       -       -       -
 
 13 open doors, 0 tables that lock out their own people, 0 not fully tested.
 
+  drawings: past the policies, stopped by a data rule: duplicate key value violates unique constraint "drawings_project_id_sheet_version_key"
 Ana moved herself into Birch and read: Land purchase, USD 4,400,000, closing 15 March
 ```
 
