@@ -1,0 +1,25 @@
+{
+  "name": "lock-the-doors",
+  "version": "0.1.0",
+  "description": "Signs in to your Postgres or Supabase database as the wrong company and tries every table: read, change, delete, add.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "demo": "node demo/run.ts",
+    "check": "node src/cli.ts",
+    "test": "node --test test/*.test.ts",
+    "types": "tsc --noEmit",
+    "site": "node site/build.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource/barlow": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}

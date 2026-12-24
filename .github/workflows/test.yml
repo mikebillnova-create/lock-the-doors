@@ -1,0 +1,48 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      PEOPLE: --intruder a0000000-0000-4000-8000-0000000000aa:a0000000-0000-4000-8000-000000000001 --owner b0000000-0000-4000-8000-0000000000bb:b0000000-0000-4000-8000-000000000001
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run types
+      - run: npm test
+      - name: Postgres server, first version (must find open doors)
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f demo/schema.sql -f demo/before.sql
+          if npm run -s check -- $PEOPLE; then echo "expected open doors"; exit 1; fi
+      - name: Postgres server, after the fix (must be clean)
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f demo/after.sql
+          npm run -s check -- $PEOPLE
+  site:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run site
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

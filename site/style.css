@@ -1,0 +1,92 @@
+/* Hallmark v2.0.0 · custom · theme: construction drawing (white sheet, black walls, redlines) · shape: one sheet · job: try · signature: the database as a floor plan whose doors swing from a live test */
+/* critique: hero = plan + one sentence + one button; red is used only for an open door and what leaked through it */
+@font-face { font-family: Barlow; src: url(barlow-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url(barlow-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --paper: oklch(98.6% .003 230); --floor: oklch(96.2% .006 230); --ink: oklch(23% .02 250); --soft: oklch(45% .02 250);
+  --hair: oklch(80% .012 240); --red: oklch(53% .21 27); --on-ink: oklch(98.6% .003 230);
+  --face: Barlow, "Helvetica Neue", Arial, sans-serif; --code: ui-monospace, "SF Mono", Consolas, monospace;
+  --wall: 5px; --door: 60px; --hall: 92px; --ease: cubic-bezier(.3, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.5 var(--face); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 600; line-height: 1.12; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; }
+.sheet { max-width: 1180px; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2rem) 3rem; }
+
+.top { display: grid; gap: 1.5rem 3rem; align-items: end; margin-bottom: 1.75rem; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); letter-spacing: -.015em; max-width: 15em; }
+.lead { font-size: 1.25rem; margin-top: .6rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.1rem; }
+button { font: 600 1.0625rem/1 var(--face); color: var(--on-ink); background: var(--ink); border: 0; border-radius: 3px; padding: .95rem 1.35rem; cursor: pointer; transition: transform .15s var(--ease); }
+button:hover { transform: translateY(-1px); } button:active { transform: translateY(1px); }
+button:disabled { color: var(--soft); background: var(--floor); cursor: progress; transform: none; }
+#status { margin-top: .7rem; color: var(--soft); min-height: 1.5em; }
+
+.block { border: 2px solid var(--ink); border-radius: 0; margin: 0; padding: 0; min-width: 0; }
+.block legend { margin-left: .8rem; padding-inline: .4rem; font-size: .9375rem; color: var(--soft); }
+.block label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .1rem .65rem; padding: .7rem 1rem; cursor: pointer; }
+.block label + label { border-top: 1px solid var(--hair); }
+.block input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; margin: .2rem 0 0; }
+.block b { grid-column: 2; font-weight: 600; }
+.block label:has(#rev-1) b { color: var(--red); }
+
+/* The floor plan. Narrow: one hall down the left. Wide: a hall between two rows. */
+.plan { list-style: none; border: var(--wall) solid var(--ink); padding-left: calc(var(--door) + .5rem); background: var(--paper); }
+.room { position: relative; background: var(--floor); border-left: var(--wall) solid var(--ink); padding: 1rem 1rem 1.1rem 1.25rem; min-height: 7rem; }
+.room + .room { border-top: var(--wall) solid var(--ink); }
+.room h3 { font-size: 1.25rem; margin-bottom: .3rem; }
+.room p { line-height: 1.35; }
+.leak { color: var(--red); font-weight: 600; }
+.room .leak { margin-top: .3rem; }
+.say-2 { display: none; }
+.sheet:has(#rev-2:checked) .say-1 { display: none; }
+.sheet:has(#rev-2:checked) .say-2 { display: block; }
+.door { position: absolute; width: 64px; height: 64px; left: calc(-.5 * var(--wall) - 62px); top: 1.4rem; overflow: visible; transform: scaleX(-1); }
+.door path { fill: none; stroke: var(--ink); }
+.door .gap { stroke: var(--paper); stroke-width: 7; transform-box: view-box; transform-origin: 2px 2px; transform: rotate(90deg); }
+.leaf { stroke-width: 2; transform-box: view-box; transform-origin: 2px 2px; transform: rotate(90deg); transition: transform .6s var(--ease); }
+.swing { stroke-width: 1.25; stroke-dasharray: 3 3; opacity: 0; transition: opacity .4s; }
+.sheet:has(#rev-1:checked) .plan:not(.waiting) .open-1 .leaf, .sheet:has(#rev-2:checked) .plan:not(.waiting) .open-2 .leaf { transform: rotate(0); stroke: var(--red); stroke-width: 4; }
+.sheet:has(#rev-1:checked) .plan:not(.waiting) .open-1 .swing, .sheet:has(#rev-2:checked) .plan:not(.waiting) .open-2 .swing { opacity: 1; stroke: var(--red); }
+.waiting .say { opacity: .25; }
+.floor { position: relative; }
+.hall { display: none; }
+
+.part { margin-top: clamp(2.75rem, 6vw, 4.25rem); }
+.part h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin-bottom: .8rem; }
+.part p { max-width: 34em; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: .7rem 1rem .7rem 0; border-top: 1px solid var(--hair); }
+thead th { border-top: 0; color: var(--soft); font-weight: 400; font-size: .9375rem; padding-block: 0 .5rem; }
+tbody th { font-weight: 600; white-space: nowrap; }
+details { border: 1px solid var(--hair); border-radius: 3px; padding: .9rem 1rem; align-self: start; min-width: 0; }
+summary { cursor: pointer; font-weight: 600; }
+pre { font: 400 .8125rem/1.5 var(--code); overflow-x: auto; margin: 1rem 0 0; }
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 2px solid var(--ink); color: var(--soft); }
+
+@media (min-width: 860px) { .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.75rem; } .three h2 { font-size: 1.4rem; } }
+@media (max-width: 859px) { .three > * + * { margin-top: 2.25rem; } }
+@media (max-width: 639px) {
+  thead { display: none; } tr { display: block; border-top: 1px solid var(--hair); padding-block: .7rem; }
+  tbody th, td { display: block; border: 0; padding: 0; } td:last-child { font-weight: 600; margin-top: .15rem; }
+}
+@media (min-width: 960px) {
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
+  .plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--hall); padding: 0; }
+  .room { border-left: 0; min-height: 10.25rem; }
+  .room + .room { border-top: 0; }
+  .room:not(:nth-child(4n + 1)) { border-left: var(--wall) solid var(--ink); }
+  .room:nth-child(-n + 4) { border-bottom: var(--wall) solid var(--ink); padding-top: .9rem; }
+  .room:nth-child(n + 5) { border-top: var(--wall) solid var(--ink); }
+  .door { left: 1.15rem; top: auto; bottom: calc(-.5 * var(--wall) - 62px); transform: none; }
+  .room:nth-child(n + 5) .door { left: auto; right: 1.15rem; bottom: auto; top: calc(-.5 * var(--wall) - 62px); transform: scale(-1); }
+  .leaf, .door .gap { transform: rotate(0); }
+  .sheet:has(#rev-1:checked) .plan:not(.waiting) .open-1 .leaf, .sheet:has(#rev-2:checked) .plan:not(.waiting) .open-2 .leaf { transform: rotate(90deg); }
+  .hall { display: block; position: absolute; z-index: 1; left: calc(var(--wall) + 1.25rem); top: 50%; translate: 0 -50%; color: var(--soft); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

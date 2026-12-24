@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock the doors: can one builder open another builder’s files?</title>
+<meta name="description" content="Two made-up construction companies share one app. This page signs in as one and tries every door that belongs to the other, in a real database, in your browser.">
+<link rel="preload" href="barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <div>
+      <h1>Can one builder open another builder’s files?</h1>
+      <p class="lead">Ana from Acorn tries every door that belongs to Birch.</p>
+      <p class="actions"><button id="run" type="button">Run it live in this tab</button> <a href="https://github.com/mikebillnova-create/lock-the-doors">Read the code</a></p>
+      <p id="status" role="status">The drawing shows the last real run.</p>
+    </div>
+    <fieldset class="block">
+      <legend>Revisions</legend>
+      <label><input type="radio" name="rev" id="rev-1" checked> <span>1. First version. Click around and it all works.</span> <b>{{open1}} of {{total}} rooms open</b></label>
+      <label><input type="radio" name="rev" id="rev-2"> <span>2. After the fix.</span> <b>{{open2}} of {{total}} rooms open</b></label>
+    </fieldset>
+  </header>
+
+  <section aria-labelledby="plan-title">
+    <h2 id="plan-title" class="hidden">The rooms</h2>
+    <div class="floor">
+    <p class="hall">Ana starts here</p>
+    <ul id="plan" class="plan">
+      {{rooms}}
+    </ul>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>What was wrong, and the fix</h2>
+    <table>
+      <thead><tr><th scope="col">Room</th><th scope="col">First version</th><th scope="col">After the fix</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Members</th><td>You could edit your own profile, including which company you work for.</td><td>You can change your name.</td></tr>
+        <tr><th scope="row">Budgets</th><td>Anyone with a login could read every budget.</td><td>Only people who can see that project.</td></tr>
+        <tr><th scope="row">Drawings</th><td>The lock was never switched on. No login needed.</td><td>Switched on, same rule as budgets.</td></tr>
+        <tr><th scope="row">Contracts</th><td>Reading was locked. Overwriting was not.</td><td>Same rule for both.</td></tr>
+        <tr><th scope="row">Schedule</th><td>Anyone could add tasks to your schedule.</td><td>Only to their own projects.</td></tr>
+        <tr><th scope="row">Project totals</th><td>A summary that walked past every lock.</td><td>It now obeys them.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="part three">
+    <div>
+      <h2>One door opened all the others</h2>
+      <p>Ana changed one field in her own profile: her company. Then she opened Birch’s land contract and read the price, <strong class="leak">USD 4,400,000, closing 15 March</strong>. The contracts were locked. She had walked in as staff.</p>
+    </div>
+    <div>
+      <h2>Locked out is broken too</h2>
+      <p>An app where nobody gets in passes every security test. So every room also has to prove that Ana still reaches what belongs to Acorn.</p>
+    </div>
+    <div>
+      <h2>What it leaves out</h2>
+      <p>This tests who can open which rows. The sign-in screen, uploaded files, server functions and secret keys left in the browser each need their own check.</p>
+    </div>
+  </section>
+
+  <details class="part">
+    <summary>The raw result</summary>
+    <pre id="raw" tabindex="0">{{raw}}</pre>
+  </details>
+
+  <footer>
+    <p>Made by <a href="https://havendigital.co.uk">Mike Dufour</a>. Acorn, Birch, Ana and all their numbers are made up. The database and the open doors are real.</p>
+  </footer>
+</main>
+</body>
+</html>
